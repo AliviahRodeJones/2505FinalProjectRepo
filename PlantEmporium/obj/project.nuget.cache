@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dgSpecHash": "IS7w5iQ/LYE=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\alivi_98pvl\\OneDrive - Minnesota State\\4-Itec 2505\\2505FinalProjectRepo\\PlantEmporium\\PlantEmporium.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\microsoft.data.sqlite\\11.0.0\\microsoft.data.sqlite.11.0.0.nupkg.sha512",
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\microsoft.data.sqlite.core\\11.0.0\\microsoft.data.sqlite.core.11.0.0.nupkg.sha512",
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\sqlite\\3.53.4\\sqlite.3.53.4.nupkg.sha512",
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\3.0.5\\sqlitepclraw.bundle_e_sqlite3.3.0.5.nupkg.sha512",
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\sqlitepclraw.config.e_sqlite3\\3.0.5\\sqlitepclraw.config.e_sqlite3.3.0.5.nupkg.sha512",
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\sqlitepclraw.core\\3.0.5\\sqlitepclraw.core.3.0.5.nupkg.sha512",
+    "C:\\Users\\alivi_98pvl\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\3.0.5\\sqlitepclraw.provider.e_sqlite3.3.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,18 @@
+﻿@page
+@model IndexModel 
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to the Plant Emporium</h1>
+    
+</div>
+<div>
+    <h1>Login</h1>
+    <form method="post">
+        <label for="Username">Enter Username:</label><input type="text" id="Username" name="Username" required/>
+        <label for="Password">Enter Password:</label><input type="password" id="Password" name="Password" required/>
+        <button type="submit">Login</button>
+    </form>
+</div>
