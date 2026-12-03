@@ -5,7 +5,7 @@
 }
 @*Webpage title.*@
 
-    <form method = "post">
+<form method = "post">
     <table class="table">
     <thead>
         <tr>
@@ -21,27 +21,34 @@
         <tr>
             <td>@product.ProductName</td>
             <td>@product.Price</td>
-            <td><button type="submit" name="SelectedProduct" asp-page-handler="Select" asp-route-id="@product.ProductId" class="btn btn-primary">See Product!</button></td>
+            <td><button type="submit" name="SelectedProductId" value ="@product.ProductId" asp-page-handler="Select" class="btn btn-primary">See Product!</button></td>
         </tr>
         }
     </tbody>
     </table>
-    </form>
+</form>
+@*This code block lists out each product in the Products table in the database. 
+Each product has a corresponding button which can be pressed to display the product on the bottom of the page. *@
 
-    @if (Model.SelectedProduct != null)
-    {
-        <div>
+@if (Model.SelectedProduct != null)
+{
+    <div>
         <h1>@Model.SelectedProduct.ProductName</h1>
         <p>@Model.SelectedProduct.Details</p>
         <p>Product Price: $@Model.SelectedProduct.Price.ToString("F2")</p>
         <img src="/Images/@Model.SelectedProduct.ImageString"/>
-        <form asp-action="AddProductToCart" method="post">
-        <label for="quantity">Select Quantity :</label>
-        <input type="number" name="QUANTITY" min="1" step="1" value="1"/>
-        <button type="submit">Add Product to Cart</button>
+
+        <form method="post" asp-page-handler="AddProductToCart">
+            <input type="hidden" name="SelectedProductId" value="@Model.SelectedProduct.ProductId" />
+            <label for="Quantity">Select Quantity :</label>
+            <input type="number" name="Quantity" min="1" step="1" value="1" />
+            <button type="submit">Add Product to Cart</button>
         </form>
-        <form asp-action="AddProductToList" method="post">
-        <button type="submit">Add Product to Saved List</button>
+        @*Form for adding product to the users cart.*@
+        
+        <form method="post" asp-page-handler="AddProductToList"> 
+            <input type="hidden" name="SelectedProductId" value="@Model.SelectedProduct.ProductId" />
+            <button type="submit">Add Product to Saved List</button>
         </form>
         </div>
     }

@@ -54,7 +54,7 @@ Select * from Users;
 Select * from OrderItems;
 Select * from Orders;
 
-
-SELECT * FROM Users;
-SELECT UserId, Username, UserPassword FROM Users
-UPDATE Users SET ShoppingCart = UpdatedUserProfile.ShoppingCart, SavedList = UpdatedUserProfile.SavedList WHERE UserId = UpdatedUserProfile.UserId
+--Queries used for testing.  
+-- SELECT * FROM Users;
+-- SELECT UserId, Username, UserPassword FROM Users
+-- UPDATE Users SET ShoppingCart = UpdatedUserProfile.ShoppingCart, SavedList = UpdatedUserProfile.SavedList WHERE UserId = UpdatedUserProfile.UserId

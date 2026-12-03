@@ -38,8 +38,9 @@ INSERT INTO RecommendedProducts (RecommendationID, OriginalProductID, Recommende
 (005, 'PL-005', 'SP-001'),
 (006, 'PL-005', 'SP-002');
 
-Select * from Products;
-Select * from RecommendedProducts;
-SELECT ProductId, ProductName, Details, Price, ImageFileName, ProductType FROM Products WHERE ProductType = 'Plant';
+-- Queries used for testing.
+-- Select * from Products;
+-- Select * from RecommendedProducts;
+-- SELECT ProductId, ProductName, Details, Price, ImageFileName, ProductType FROM Products WHERE ProductType = 'Plant';
 
-SELECT RecommendedProducts.RecommendedProductId, Products.ProductName FROM RecommendedProducts INNER JOIN Products ON RecommendedProducts.RecommendedProductId = Products.ProductId WHERE OriginalProductId = "PL-001" 
+-- SELECT RecommendedProducts.RecommendedProductId, Products.ProductName FROM RecommendedProducts INNER JOIN Products ON RecommendedProducts.RecommendedProductId = Products.ProductId WHERE OriginalProductId = "PL-001" 

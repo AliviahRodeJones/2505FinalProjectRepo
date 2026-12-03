@@ -12,7 +12,12 @@ namespace PlantEmporium
     public List<Product> ProductsPage = new List<Product>{};
 
     [BindProperty]
-    public Product? SelectedProduct { get; set; }
+    public string SelectedProductId { get; set; }
+    // Stores the selected product id.
+
+    public Product SelectedProduct { get; set; } 
+
+    public int Quantity { get; set; } = 1;
 
     public List<Product> UserCart { get; set; }
 
@@ -45,14 +50,19 @@ namespace PlantEmporium
         }
     }// end of getmethod
 
-    public void OnPost()
+    public IActionResult OnPostSelect()
     {
         ProductsPage = Product.GetProducts();
+        if (SelectedProductId != null)
+            {
+                SelectedProduct = Product.GetProductById(SelectedProductId);
+            }
+        return Page();
         //SelectedPlant = ProductsPage.FirstOrDefault(p => p.ProductId == product)
     
     }
 
-    public IActionResult AddProductToCart()
+    public IActionResult OnPostAddProductToCart()
     {
         //var ProductToAdd = Product.GetProductById(SelectedProduct)
         UserCart = CurrentUser.ShoppingCart;
@@ -65,7 +75,7 @@ namespace PlantEmporium
     
 
         CurrentUser.SaveListToDatabase(CurrentUser);
-        return new EmptyResult(); 
+        return Page(); 
 
     }
 
@@ -83,7 +93,7 @@ namespace PlantEmporium
 
         CurrentUser.SaveListToDatabase(CurrentUser);
 
-        return new EmptyResult();
+        return Page();
         }
     }
 

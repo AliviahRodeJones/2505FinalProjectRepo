@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 namespace PlantEmporium;
 public class Product
 {
-    public int ProductId { get; set; }
+    public string ProductId { get; set; }
     public string ProductName { get; set; }
     public Double Price { get; set; }
 
@@ -39,7 +39,7 @@ public class Product
                         ProductsList.Add(new Product
                         {
                             // Populates new product
-                            ProductId = reader.GetByte(0),
+                            ProductId = reader.GetString(0),
                             ProductName = reader.GetString(1),
                             Price = reader.GetDouble(3),
                             Details = reader.GetString(2),
@@ -57,16 +57,17 @@ public class Product
     }
 
 
-    public Product GetProductById(string Id)
+    public static Product? GetProductById(string ProductId)
     {
         var connection = DatabaseMethods.OpenConnection();
 
         connection.Open(); 
         // opens the connection
-        string sql = "SELECT * FROM Products WHERE ProductId = " + Id;
+        string sql = "SELECT * FROM Products WHERE ProductId = @Id";
 
         using (SqliteCommand command = new SqliteCommand(sql, connection))
             {
+                command.Parameters.AddWithValue("@Id", ProductId);
                 //Creates a reader object
                 using (SqliteDataReader reader = command.ExecuteReader())
                 {
@@ -74,10 +75,10 @@ public class Product
                     {
                         return new Product
                         {
-                            ProductId = reader.GetByte(0),
+                            ProductId = reader.GetString(0),
                             ProductName = reader.GetString(1),
-                            Price = reader.GetDouble(3),
-                            Details = reader.GetString(2),
+                            Price = reader.GetDouble(2),
+                            Details = reader.GetString(3),
                             ImageString = reader.GetString(4),
                             Type = reader.GetString(5)
                         };
@@ -100,10 +101,11 @@ public class Plant : Product
 
         connection.Open(); 
         // opens the connection
-        string sql = "SELECT RecommendedProducts.RecommendedProductId, Products.ProductName FROM RecommendedProducts INNER JOIN Products ON RecommendedProducts.RecommendedProductId = Products.ProductId WHERE OriginalProductId = " + ProductId;
+        string sql = "SELECT RecommendedProducts.RecommendedProductId, Products.ProductName FROM RecommendedProducts INNER JOIN Products ON RecommendedProducts.RecommendedProductId = Products.ProductId WHERE OriginalProductId = @Id";
 
         using (SqliteCommand command = new SqliteCommand(sql, connection))
             {
+                command.Parameters.AddWithValue("@Id", ProductId);
                 //Creates a reader object
                 using (SqliteDataReader reader = command.ExecuteReader())
                 {
@@ -111,7 +113,7 @@ public class Plant : Product
                     {
                         RecommendedProductsList.Add(new Product
                         {
-                            ProductId = reader.GetByte(0),
+                            ProductId = reader.GetString(0),
                             ProductName = reader.GetString(1)
                         });
                     }

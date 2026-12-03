@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlantEmporium")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2ff4e859e291a17a4b79f4990a5e4f42a9664f82")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ae2792265b0a0fc287c0419c37c5117ae465b253")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlantEmporium")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlantEmporium")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
